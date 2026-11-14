@@ -241,6 +241,112 @@ dev.off()
 
 print(round(tapply(dati$tasso, list(dati$causa_breve, dati$fascia_pil), mean), 2))
 
+# ==============================================================================
+# SCRIPT PIL PRO CAPITE (BASE R - NESSUN PACCHETTO ESTERNO / BYPASS BLOCCO WINDOWS)
+# Working Directory: C:\Users\giuli\OneDrive - Università degli Studi di Milano\Desktop\STATISTICS\STATISTICS PROJECT\PROJECT\REPO\Statistics-Project\GIULIA
+# ==============================================================================
 
+# 1. Imposta la working directory corretta
+setwd("C:/Users/giuli/OneDrive - Università degli Studi di Milano/Desktop/STATISTICS/STATISTICS PROJECT/PROJECT/REPO/Statistics-Project/GIULIA")
 
+# 2. Assicurati che la cartella 'risultati' esista (SENZA CANCELLARE NULLA di esistente)
+dir.create("risultati", showWarnings = FALSE)
 
+# 3. Carica i dati e prepara le variabili sul PIL (come nello script iniziale)
+dati <- read.csv("dati_per_analisi.csv", check.names = FALSE)
+colnames(dati) <- c("provincia", "causa", "decessi", "pil_tot", "popolazione", "pil_pc", "tasso")
+
+# PIL in migliaia più leggibile
+dati$pil_pc_k <- dati$pil_pc * 1000 
+
+# Tabella con una sola riga per provincia per le analisi sul PIL
+province <- dati[!duplicated(dati$provincia), c("provincia", "popolazione", "pil_tot", "pil_pc_k")]
+
+# 4. Generazione del grafico pulito in tonalità blu/azzurro (con salvataggio PNG)
+png("risultati/pil_pro_capite_blu_base.png", width = 1200, height = 600, res = 150)
+
+# Imposta una griglia con 2 pannelli affiancati e margini curati
+par(mfrow = c(1, 2), mar = c(4.5, 4.5, 3, 1))
+
+# A. ISTOGRAMMA (Tonalità blu, barre ben definite, linee media e mediana)
+hist(province$pil_pc_k, breaks = 12, col = "skyblue", border = "white",
+     main = "PIL pro capite delle province (2023)",
+     xlab = "Migliaia di euro per abitante", ylab = "Numero di province",
+     cex.main = 1.1, cex.lab = 1)
+
+# Linee di riferimento per media (rossa continua) e mediana (nera tratteggiata)
+abline(v = mean(province$pil_pc_k, na.rm = TRUE), col = "firebrick", lwd = 2, lty = 2)
+abline(v = median(province$pil_pc_k, na.rm = TRUE), col = "black", lwd = 2, lty = 3)
+
+legend("topright", 
+       legend = c(paste("Media =", round(mean(province$pil_pc_k, na.rm = TRUE), 1)), 
+                  paste("Mediana =", round(median(province$pil_pc_k, na.rm = TRUE), 1))),
+       col = c("firebrick", "black"), lty = c(2, 3), lwd = 2, cex = 0.75, bty = "n")
+
+# B. BOXPLOT (Tonalità azzurra, più stretto e con i pallini di TUTTE le province)
+boxplot(province$pil_pc_k, col = "lightblue", border = "darkblue",
+        main = "PIL pro capite", ylab = "Migliaia di euro per abitante",
+        cex.main = 1.1, cex.lab = 1, width = 0.4)
+
+# Aggiunge i pallini (jitter) per ogni singola provincia sovrapposti al boxplot
+stripchart(province$pil_pc_k, method = "jitter", add = TRUE,
+           pch = 19, col = rgb(0, 0, 0.5, 0.6), cex = 0.8, jitter = 0.12)
+
+dev.off()
+
+print("Fatto! Il nuovo grafico del PIL in tonalità blu è stato salvato in 'risultati/pil_pro_capite_blu_base.png' senza toccare alcun file precedente.")
+
+# ==============================================================================
+# SCRIPT PIL PRO CAPITE ESTETICO (BASE R - BYPASS BLOCCHI DI SICUREZZA)
+# Working Directory: C:\Users\giuli\OneDrive - Università degli Studi di Milano\Desktop\STATISTICS\STATISTICS PROJECT\PROJECT\REPO\Statistics-Project\GIULIA
+# ==============================================================================
+
+# 1. Imposta la working directory corretta
+setwd("C:/Users/giuli/OneDrive - Università degli Studi di Milano/Desktop/STATISTICS/STATISTICS PROJECT/PROJECT/REPO/Statistics-Project/GIULIA")
+
+# 2. Assicurati che la cartella 'risultati' esista (SENZA CANCELLARE NULLA di esistente)
+dir.create("risultati", showWarnings = FALSE)
+
+# 3. Carica i dati e prepara le variabili sul PIL (come nello script iniziale)
+dati <- read.csv("dati_per_analisi.csv", check.names = FALSE)
+colnames(dati) <- c("provincia", "causa", "decessi", "pil_tot", "popolazione", "pil_pc", "tasso")
+
+# PIL in migliaia più leggibile
+dati$pil_pc_k <- dati$pil_pc * 1000 
+
+# Tabella con una sola riga per provincia per le analisi sul PIL
+province <- dati[!duplicated(dati$provincia), c("provincia", "popolazione", "pil_tot", "pil_pc_k")]
+
+# 4. Generazione del grafico pulito in tonalità blu/azzurro con salvataggio PNG ad alta risoluzione
+png("risultati/pil_pro_capite_blu_estetico.png", width = 1300, height = 650, res = 150)
+
+# Imposta una griglia con 2 pannelli affiancati e margini curati
+par(mfrow = c(1, 2), mar = c(4.5, 4.5, 3.5, 1.5), mgp = c(2.5, 0.8, 0))
+
+# A. ISTOGRAMMA (Tonalità blu/azzurro, barre ben definite, linee di media e mediana)
+hist(province$pil_pc_k, breaks = 12, col = "skyblue", border = "white",
+     main = "PIL pro capite delle province (2023)",
+     xlab = "Migliaia di euro per abitante", ylab = "Numero di province",
+     cex.main = 1.1, cex.lab = 1, font.main = 2)
+
+# Linee di riferimento per media (rossa continua) e mediana (nera tratteggiata)
+abline(v = mean(province$pil_pc_k, na.rm = TRUE), col = "firebrick", lwd = 2, lty = 2)
+abline(v = median(province$pil_pc_k, na.rm = TRUE), col = "black", lwd = 2, lty = 3)
+
+legend("topright", 
+       legend = c(paste("Media =", round(mean(province$pil_pc_k, na.rm = TRUE), 1)), 
+                  paste("Mediana =", round(median(province$pil_pc_k, na.rm = TRUE), 1))),
+       col = c("firebrick", "black"), lty = c(2, 3), lwd = 2, cex = 0.8, bty = "n")
+
+# B. BOXPLOT (Tonalità azzurra, più stretto e con i pallini di TUTTE le province)
+boxplot(province$pil_pc_k, col = "lightblue", border = "darkblue",
+        main = "PIL pro capite", ylab = "Migliaia di euro per abitante",
+        cex.main = 1.1, cex.lab = 1, font.main = 2, width = 0.35, outline = TRUE)
+
+# Aggiunge i pallini (jitter) per ogni singola provincia sovrapposti al boxplot
+stripchart(province$pil_pc_k, method = "jitter", add = TRUE,
+           pch = 19, col = rgb(0, 0, 0.5, 0.6), cex = 0.8, jitter = 0.12)
+
+dev.off()
+
+print("Fatto! Il nuovo grafico del PIL in tonalità blu è stato salvato in 'risultati/pil_pro_capite_blu_estetico.png' senza toccare alcun file precedente.")
