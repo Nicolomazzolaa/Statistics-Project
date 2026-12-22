@@ -14,5 +14,6 @@ prov <- merge(prov, totale, by = "territorio")
 nrow(prov)
 sum(is.na(prov$tasso_std_totale))
 
-cor.test(prov$pil_pro_capite, prov$tasso_grezzo_totale, method = "spearman")
-cor.test(prov$pil_pro_capite, prov$tasso_std_totale, method = "spearman")
+cor.test(prov$pil_pro_capite, prov$tasso_grezzo_totale, method = "spearman", exact = FALSE)
+cor.test(prov$pil_pro_capite, prov$tasso_std_totale, method = "spearman", exact = FALSE)
+
